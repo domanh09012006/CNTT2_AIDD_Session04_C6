@@ -42,9 +42,17 @@ Tiêu chí hoàn thành:
 ## Bước 3
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Bổ sung lệnh `due [<ngày>]` vào `todo.js` để liệt kê các công việc chưa xong có hạn đến hoặc trước `<ngày>` (mặc định hôm nay theo giờ máy), sắp xếp theo hạn tăng dần và đánh dấu quá hạn theo `HOP_DONG_V2.md`.
+
+Bối cảnh: Bước 1 và Bước 2 đã hoàn thành: trong `todo.js`, `add --han <YYYY-MM-DD>` đã lưu trường `due` cho công việc có hạn (và `parseValidDate` đã kiểm tra ngày hợp lệ có thật trên lịch), còn `list` đã hiển thị `(hạn <ngày>)` cho việc có hạn và giữ nguyên định dạng cho việc không hạn cũng như dữ liệu cũ `mau_du_lieu/todos_cu.json`. Theo `HOP_DONG_V2.md`, lệnh mới `node todo.js due [<ngày>]` lọc các việc chưa xong (`!done`), có `due` và `due <= <ngày>` (nếu không truyền `<ngày>` thì dùng ngày hôm nay theo giờ địa phương của máy, dạng `YYYY-MM-DD`); sắp xếp hạn tăng dần, cùng hạn thì `id` nhỏ trước; nếu `due < <ngày>` thì gắn `, quá hạn` trước dấu đóng ngoặc thành `#<số> [ ] <tên việc> (hạn <ngày>, quá hạn)`; nếu không có việc nào khớp thì in `Không có việc đến hạn.` và thoát mã `0`; nếu `<ngày>` sai định dạng hoặc không có thật thì in một dòng lý do ra `stderr` và thoát mã `1`.
+
+Ràng buộc: Chỉ sửa `todo.js`, không sửa `HOP_DONG.md`, `HOP_DONG_V2.md`, `mau_du_lieu/todos_cu.json` hay tệp khác. Không cài gói npm ngoài. Lệnh `due` chỉ đọc, tuyệt đối không ghi hay làm thay đổi `todos.json`. Khi không truyền `<ngày>`, phải lấy ngày hôm nay theo giờ địa phương (`getFullYear()`, `getMonth() + 1`, `getDate()`), tuyệt đối không dùng `toISOString().slice(0, 10)` gây lệch múi giờ UTC. Khi truyền `<ngày>` sai định dạng hoặc không có thật trên lịch (hoặc truyền dư tham số), phải in đúng một dòng lý do ra `stderr` và thoát mã `1`. Giữ nguyên hoàn toàn hành vi `add`, `list`, `done`.
+
 Tiêu chí hoàn thành:
-- ...
+- Lọc, sắp xếp và đánh dấu quá hạn: với các việc chưa xong hạn `2026-12-18` (`#1`, `#4`), `2026-12-20` (`#2`), `2026-12-30` (`#5`), việc không hạn (`#3`) và việc đã xong (`#6`), chạy `node todo.js due 2026-12-20` in ra lần lượt 3 dòng `#1 [ ] Nộp báo cáo (hạn 2026-12-18, quá hạn)`, `#4 [ ] Đặt vé (hạn 2026-12-18, quá hạn)`, `#2 [ ] Họp nhóm (hạn 2026-12-20)` (mã thoát `0`).
+- Không có việc đến hạn: khi mọi việc đều không có hạn, đã xong hoặc có hạn sau mốc kiểm tra, chạy `node todo.js due 2026-12-01` in ra chính xác `Không có việc đến hạn.` và thoát mã `0`.
+- Mặc định ngày hôm nay theo giờ máy: khi có việc `#1` hạn đúng ngày hôm nay (giờ địa phương) và việc `#2` hạn `2999-01-01`, chạy `node todo.js due` in ra đúng một dòng `#1 [ ] Hôm nay (hạn <hôm nay>)` và thoát mã `0`.
+- Ngày sai định dạng hoặc không có thật: chạy `node todo.js due 2026-13-40` và `node todo.js due abc` đều in đúng một dòng lý do trên `stderr`, thoát mã `1` và giữ nguyên `todos.json`.
+- Lệnh `due` chỉ đọc dữ liệu: sau khi chạy `node todo.js due 2026-12-31` (hoặc `node todo.js due`), nội dung tệp `todos.json` giữ nguyên từng byte so với trước khi chạy.
+- Tương thích dữ liệu cũ và các lệnh trước đó: với dữ liệu `mau_du_lieu/todos_cu.json`, chạy `node todo.js due 2026-12-31` in `Không có việc đến hạn.`, `node todo.js list` vẫn in nguyên 3 dòng cũ và `node kiem_tra.js 3` đạt toàn bộ 20/20 tình huống.
 ```
