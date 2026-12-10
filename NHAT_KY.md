@@ -44,17 +44,18 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 3: lệnh due
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Planning, duyệt kế hoạch trước khi sửa, duyệt từng thay đổi tệp và hỏi trước khi chạy lệnh terminal
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 3` | `20/20 tình huống đạt.` (nhóm 0: 3/3, nhóm 1: 7/7, nhóm 2: 4/4, nhóm 3: 6/6, exit `0`) |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: chỉ có `todo.js` (`M todo.js`; `todo.js \| 33 +++++++++++++++++++++++++++++++--`, `1 file changed, 31 insertions(+), 2 deletions(-)`) |
+| Chạy thật | `node todo.js due 2026-12-20`, `node todo.js due 2026-12-01`, `node todo.js due 2026-13-40`, `node todo.js due 2026-12-31` trên `todos_cu.json` | Sắp xếp đúng `#1 (hạn 2026-12-18, quá hạn)`, `#3 (hạn 2026-12-18, quá hạn)`, `#2 (hạn 2026-12-20)` (exit `0`); không có việc in `Không có việc đến hạn.` (exit `0`); `2026-13-40` in `Ngày không có thật trên lịch: "2026-13-40".` (exit `1`) |
+| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | Không in ra dòng khác biệt nào, mã thoát `0` (dữ liệu cũ `todos_cu.json` in nguyên 3 dòng như cũ) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Hàm `localToday()` và `due(args)` trong `todo.js` | Giữ | Đạt `20/20` ở `node kiem_tra.js 3`, dùng giờ địa phương tránh lệch múi giờ UTC, chỉ đọc không ghi `todos.json`, lọc/sắp xếp/đánh dấu quá hạn đúng `HOP_DONG_V2.md`. |
+| Chỉ sửa duy nhất tệp `todo.js` (`+31/-2` dòng) | Giữ | Không sửa `HOP_DONG_V2.md` hay tệp khác; tương thích ngược hoàn toàn với `todos_cu.json` (`due` in `Không có việc đến hạn.`). |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 20/20 | Sau khi xử lý: 20/20
