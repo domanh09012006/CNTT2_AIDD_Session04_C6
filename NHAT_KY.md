@@ -1,27 +1,28 @@
 # Nhật ký Bài tổng hợp: hạn của việc
 
-- Họ tên: ...
-- Lớp: ...
-- Ngày làm: ...
+- Họ tên: Đỗ Đức Mạnh
+- Lớp: HN_KS24_CNTT2
+- Ngày làm: 10/12/2026
 
 Mỗi bước điền một khối. Cột "Quyết định" chỉ ghi Giữ, Sửa hoặc Loại bỏ. Nếu không thấy chỗ hỏng, ghi một dòng "Không thấy chỗ hỏng" kèm bằng chứng.
 
 ## Bước 1: add có hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Fast, duyệt từng thay đổi tệp và hỏi trước khi chạy lệnh terminal
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 1` | .../... đạt; hỏng (nếu có): ... |
-| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 1` | `10/10 tình huống đạt.` (nhóm 0: 3/3, nhóm 1: 7/7, exit `0`); hỏng (nếu có): Không có |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: chỉ có `todo.js` (`M todo.js`; `todo.js \| 48 ++++++++++++++++++++++++++++++++++++++++++++----`, `1 file changed, 44 insertions(+), 4 deletions(-)`) |
+| Chạy thật | `node todo.js add Gửi lịch demo --han 2026-12-21`, `node todo.js add "A" --han 2026-02-30`, `node todo.js add --han 2026-12-20`, `node todo.js add "A" --han` | `Đã thêm #1: Gửi lịch demo (hạn 2026-12-21)` (exit `0`); các ca lỗi in 1 dòng (`Ngày không có thật trên lịch: "2026-02-30".`, `Tên việc không được rỗng.`, `Thiếu giá trị ngày sau --han.`), exit `1` |
+| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | Không in ra dòng khác biệt nào, mã thoát `0` (dữ liệu cũ `todos_cu.json` in nguyên vẹn) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Hàm `parseValidDate()` và logic `--han` trong `add()` của `todo.js` | Giữ | Đạt `10/10` ở `node kiem_tra.js 1`, kiểm tra lịch bằng `Date.UTC` tránh tràn ngày `2026-02-30`, giữ nguyên `add` không `--han` không có trường `due`. |
+| Chỉ thay đổi duy nhất tệp `todo.js` | Giữ | Đúng phạm vi `HOP_DONG_V2.md`, không thêm tệp thừa, dữ liệu cũ `todos_cu.json` không bị ảnh hưởng. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 10/10 | Sau khi xử lý: 10/10
 
 ## Bước 2: list hiện hạn
 

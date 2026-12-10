@@ -19,15 +19,55 @@ function fail(message) {
   process.exit(1);
 }
 
+/**
+ * Kiểm tra chuỗi ngày đúng mẫu YYYY-MM-DD và có thật trên lịch.
+ */
+function parseValidDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+    fail(`Ngày sai định dạng YYYY-MM-DD: "${text}".`);
+  }
+  const [year, month, day] = text.split('-').map(Number);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dt.getUTCFullYear() !== year ||
+    dt.getUTCMonth() !== month - 1 ||
+    dt.getUTCDate() !== day
+  ) {
+    fail(`Ngày không có thật trên lịch: "${text}".`);
+  }
+  return text;
+}
+
 function add(args) {
-  const title = args.join(' ').trim();
-  if (title === '') fail('Tên việc không được rỗng.');
+  const hanIndex = args.indexOf('--han');
+  let title = '';
+  let due = null;
+
+  if (hanIndex === -1) {
+    title = args.join(' ').trim();
+    if (title === '') fail('Tên việc không được rỗng.');
+  } else {
+    if (hanIndex === args.length - 1) fail('Thiếu giá trị ngày sau --han.');
+    if (args.length - hanIndex > 2) {
+      fail('Tùy chọn --han <YYYY-MM-DD> phải đặt ở cuối lệnh.');
+    }
+    title = args.slice(0, hanIndex).join(' ').trim();
+    if (title === '') fail('Tên việc không được rỗng.');
+    due = parseValidDate(args[hanIndex + 1]);
+  }
+
   const data = load();
-  const task = { id: data.nextId, title, done: false };
+  const task = due
+    ? { id: data.nextId, title, done: false, due }
+    : { id: data.nextId, title, done: false };
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  if (due) {
+    console.log(`Đã thêm #${task.id}: ${task.title} (hạn ${task.due})`);
+  } else {
+    console.log(`Đã thêm #${task.id}: ${task.title}`);
+  }
 }
 
 function list() {
