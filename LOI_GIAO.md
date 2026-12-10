@@ -26,11 +26,17 @@ Tiêu chí hoàn thành:
 ## Bước 2
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Cập nhật lệnh `list` trong `todo.js` để hiển thị thêm `(hạn <ngày>)` ở cuối dòng cho những công việc có trường `due`, đồng thời giữ nguyên định dạng của việc không có hạn và dữ liệu cũ.
+
+Bối cảnh: Bước 1 đã hoàn thành: lệnh `add` trong `todo.js` đã hỗ trợ `--han <YYYY-MM-DD>`, lưu thêm trường `due` vào `todos.json` cho việc có hạn và không thêm trường `due` cho việc không hạn. Hiện tại `list()` đang in mỗi việc dạng `#<số> [ ] <tên việc>` hoặc `#<số> [x] <tên việc>` (tăng dần theo `id`), và dữ liệu cũ `mau_du_lieu/todos_cu.json` không có trường `due`. Theo `HOP_DONG_V2.md`, khi `list` chạy, việc có hạn phải in `#<số> [ ] <tên việc> (hạn <ngày>)` (hoặc `[x]` nếu đã xong), còn việc không có `due` giữ nguyên như cũ.
+
+Ràng buộc: Chỉ sửa `todo.js`, không sửa `HOP_DONG.md`, `HOP_DONG_V2.md`, `mau_du_lieu/todos_cu.json` hay tệp khác. Không cài gói npm ngoài. Không làm sập hoặc in `(hạn undefined)` khi công việc trong `todos.json` không có trường `due`. Lệnh `done` không được làm mất trường `due` của công việc có hạn. Giữ nguyên hành vi `add` (cả có và không có `--han`) và `done`.
+
 Tiêu chí hoàn thành:
-- ...
+- Danh sách lẫn việc có hạn và không hạn: khi có việc `#1 [ ] A` hạn `2026-12-20` và `#2 [ ] B` không hạn, chạy `node todo.js list` in ra lần lượt 2 dòng `#1 [ ] A (hạn 2026-12-20)` và `#2 [ ] B` (mã thoát `0`).
+- Việc đã xong vẫn hiển thị hạn và `done` giữ nguyên `due`: sau khi thêm việc `#1` hạn `2026-12-20` rồi chạy `node todo.js done 1`, chạy `node todo.js list` in ra `#1 [x] A (hạn 2026-12-20)` (mã thoát `0`) và trường `due` vẫn còn trong `todos.json`.
+- Tương thích dữ liệu cũ `mau_du_lieu/todos_cu.json`: khi `todos.json` chứa dữ liệu từ `mau_du_lieu/todos_cu.json`, chạy `node todo.js list` in chính xác 3 dòng `#1 [ ] Đặt phòng họp`, `#2 [x] Gửi lịch demo`, `#3 [ ] Soát lại báo cáo tuần` (mã thoát `0`).
+- Ba lệnh cũ và Bước 1 giữ nguyên: chạy `node todo.js add "A" --han 2026-12-20`, `node todo.js add "B"`, `node todo.js done 1` in đúng mẫu trước đó (mã thoát `0`) và `node kiem_tra.js 2` đạt toàn bộ 14/14 tình huống.
 ```
 
 ## Bước 3
